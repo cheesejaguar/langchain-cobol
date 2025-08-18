@@ -1,0 +1,65 @@
+# EditorConfig for LangChain COBOL Edition
+# Because even 1959 technology deserves consistent formatting
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# COBOL specific settings
+[*.{cob,cbl,cpy}]
+# 80 columns because punch cards had 80 columns
+# and we respect our ancestors
+max_line_length = 80
+indent_style = space
+# COBOL uses specific column positions, not indentation
+# but when we do indent (in modern free-format), use 4 spaces
+indent_size = 4
+
+# Column layout reminder:
+# 1-6:   Sequence number area (we just use spaces)
+# 7:     Indicator area (* for comment, - for continuation)
+# 8-11:  Area A (DIVISION, SECTION headers, 01 levels)
+# 12-72: Area B (all other statements)
+# 73-80: Program identification (optional, for nostalgia)
+
+# C bridge files
+[*.{c,h}]
+indent_style = space
+indent_size = 4
+max_line_length = 100
+
+# Makefiles require tabs (Make's one unforgivable sin)
+[{Makefile,*.mk}]
+indent_style = tab
+indent_size = 4
+
+# Shell scripts for our examples
+[*.sh]
+indent_style = space
+indent_size = 2
+
+# JSON for when COBOL talks to the modern world
+[*.json]
+indent_style = space
+indent_size = 2
+
+# Markdown for documentation
+[*.md]
+max_line_length = 120
+indent_style = space
+indent_size = 2
+
+# YAML for CI config
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
+# JCL files (if you're brave enough to run this on a real mainframe)
+[*.jcl]
+max_line_length = 80
+indent_style = space
+charset = ebcdic  # Just kidding, UTF-8 is fine
